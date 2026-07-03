@@ -1,0 +1,44 @@
+{
+  "pinaxBundle": 1,
+  "id": "journal",
+  "profile": {
+    "schemaVersion": 1,
+    "name": "Journal",
+    "layout": "grid",
+    "panes": [
+      {
+        "type": "markdown-embed",
+        "title": "◆ TODAY",
+        "width": "half",
+        "note": "journal/{{today}}.md"
+      },
+      {
+        "type": "form",
+        "title": "✎ QUICK LOG",
+        "width": "half",
+        "target": { "note": "journal/{{today}}.md", "section": "## Log" },
+        "fields": [
+          { "name": "entry", "label": "Entry", "type": "textarea", "required": true }
+        ],
+        "submitLabel": "Log it"
+      },
+      {
+        "type": "heatmap",
+        "title": "▸ CONSISTENCY",
+        "width": "half",
+        "source": { "folder": "journal" },
+        "weeks": 26
+      },
+      {
+        "type": "stat",
+        "title": "▸ ENTRIES",
+        "width": "half",
+        "source": { "folder": "journal" },
+        "agg": "count",
+        "label": "journal entries",
+        "sparkline": true,
+        "days": 30
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "pinaxBundle": 1,
+  "id": "tasks",
+  "profile": {
+    "schemaVersion": 1,
+    "name": "Task Board",
+    "layout": "grid",
+    "panes": [
+      {
+        "type": "board",
+        "title": "◆ BOARD",
+        "width": "full",
+        "source": { "folder": "tasks" },
+        "groupBy": "status",
+        "columns": ["todo", "doing", "done"],
+        "cardFields": ["due"]
+      },
+      {
+        "type": "form",
+        "title": "✎ NEW TASK",
+        "width": "half",
+        "target": { "folder": "tasks", "filenameFrom": "name" },
+        "fields": [
+          { "name": "name", "label": "Task", "required": true },
+          { "name": "status", "label": "Status", "type": "select", "options": ["todo", "doing", "done"], "default": "todo" },
+          { "name": "due", "label": "Due", "type": "date" }
+        ],
+        "submitLabel": "Add task"
+      },
+      {
+        "type": "stat",
+        "title": "▸ TOTAL",
+        "width": "half",
+        "source": { "folder": "tasks" },
+        "agg": "count",
+        "label": "tasks"
+      }
+    ]
+  }
+}
